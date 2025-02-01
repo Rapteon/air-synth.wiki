@@ -1,1 +1,150 @@
-Welcome to the eng5220 wiki!
+# Welcome to the eng5220 wiki!
+
+## C++ Coding Guidelines
+
+1. Do not use *using directives* such as `using namespace std` at the beginning
+of each C++ file. This is considered bad practice.
+
+2. *Function macros* are generally considered *unsafe to use*. They can be replaced by normal functions.
+
+    ```c++
+    // Do not create this type of macro.
+    #define SQUARE(x) ((x) * (x))
+    int main() {
+        // Do not use something like this
+        int result = SQUARE(5);  // Expands to (5 * 5)
+    }
+    ```
+
+3. *Object-like macros* should be avoided as much as possible. There are better  ways to do the same thing, like
+using compile-time constants. See [this](https://www.learncpp.com/cpp-tutorial/sharing-global-constants-across-multiple-files-using-inline-variables/).
+
+    ```c++
+    // Do not use statements like the following. There are better options to get the same functionality.
+    #define MAX_IO_VAL 3600 
+
+    // However, these types of directives can be used (no value)
+    #define RT_MODE
+
+    int main() {
+        bool running_in_rt {false};
+
+        // The above define for RT_MODE can be used with #ifdef, #ifndef and #endif
+        #ifdef RT_MODE
+        running_in_rt = true;
+        #endif
+    }
+    ```
+
+    See more examples of usage [here](https://www.learncpp.com/cpp-tutorial/introduction-to-the-preprocessor/).
+
+4. Do not put function and variable definitions in your header files, unless you know that adding them will not violate the One Definition Rule (ODR).
+
+    ```c++ title="file.h"
+    // File: light.h
+
+    // Do not define functions in the header file.
+    bool isLightOn() {
+        return MAX_IO_VAL &lt; 3000;
+    }
+    ```
+
+    However, store only things like Types and declarations in header files.  
+
+    ```c++ title="light.h"
+    // File: light.h
+
+    bool isLightOn();
+    ```
+
+5. Source files (.cpp files) should "#include" their associated header files.
+
+    ```c++ title="light.h"
+    // File: light.h
+
+    bool isLightOn();
+    ```
+
+    And its source file:  
+
+    ```c++ title="light.cpp"
+    // File: light.cpp
+    #include "light.h"
+
+    bool isLightOn() {
+        return true;
+    }
+    ```
+
+6. Do not "#include" .cpp files in your code.
+
+    ```c++ title="main.cpp"
+    #include "calc.cpp"
+    #include <iostream>
+
+    int main() {
+        std::cout << add(4, 2) << '\n';
+        std::cout << subtract(4, 2) << '\n';
+        std::cout << multiply(4, 2) << '\n';
+        std::cout << divide(4, 2) << '\n';
+        return 0;
+    }
+    ```
+
+7. Use the same name for the source file and its associated header file, for example, if the source file is `add.cpp`, then the header file should be `add.h`.
+
+8. Do not use relative paths for including header files in your code, for example, don't do something like `#include "../headers/calc.h"`. Instead of doing this, configure your compiler to look for header files in a specific directory. This can be done by specifying an *include* path. Like this: `g++ -o main -I./source/includes main.cpp`. Note: there's no space after the `-I`.
+
+9. Please use header guards (enclosing header file contents between #ifndef+#define and #endif directives) to ensure the definitions from the header file are not duplicated. For example:
+
+    ```c++ title="calc.h"
+    #ifndef CALC_H
+    #define CALC_H
+
+    int add(int x, int y);
+    int subtract(int x, int y);
+    int multiply(int x, int y);
+    int divide(int x, int y);
+    #endif
+    ```  
+
+    Alternatively, you can use the `#pragma once` directive at the top of the header file. Like so:
+
+    ```c++ title="calc.h"
+    #pragma once
+
+    int add(int x, int y);
+    int subtract(int x, int y);
+    int multiply(int x, int y);
+    int divide(int x, int y);
+    ```
+
+### Coding tips:
+
+1. You can either comment a piece of code if you are unsure of it and don't want to remove it, or if that piece of code is required, but not right now, then you can use the `#if 0` and `#endif` to enclose the statements causing the issue:
+
+    ```c++
+    int main() {
+        waitForInput();
+
+        commitOperation();
+
+        /*
+        The following code is disabled for hardware v2. v2 hardware doesn't require rollback upon failure as it is handled in hardware.
+        */
+        #if 0
+        rollbackIfFailed();
+        #endif
+    }
+    ```
+
+2. The headers for each grouping should be sorted alphabetically (unless the documentation for a 3rd party library instructs you to do otherwise). Order your `#include` statements like so:
+
+    1. The paired header file for this code file (e.g. add.cpp should #include "add.h")
+    2. Other headers from the same project (e.g. #include "mymath.h")  
+    3. 3rd party library headers (e.g. `#include <boost/tuple/tuple.hpp>`)
+    4. Standard library headers (e.g. `#include <iostream>`)
+
+3. Add *TODO* comments in your code if you have not implemented something. For example `// TODO: Implement efficient version of this function`.
+Most IDEs support searching for *TODO* comments and will notify other developers of unimplemented functionality.
+
