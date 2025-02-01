@@ -119,7 +119,7 @@ using compile-time constants. See [this](https://www.learncpp.com/cpp-tutorial/s
     int divide(int x, int y);
     ```
 
-### Coding tips
+### Tips
 
 1. You can either comment a piece of code if you are unsure of it and don't want to remove it, or if that piece of code is required, but not right now, then you can use the `#if 0` and `#endif` to enclose the statements causing the issue:
 
