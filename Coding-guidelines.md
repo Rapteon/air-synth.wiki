@@ -147,3 +147,5 @@ using compile-time constants. See [this](https://www.learncpp.com/cpp-tutorial/s
 Most IDEs support searching for *TODO* comments and will notify other developers of unimplemented functionality.
 
 4. Focus on writing maintainable code, and optimize only when and where the benefit will be substantive.
+
+5. If space is not an issue, use `double` instead of `float` for floating point numbers.
