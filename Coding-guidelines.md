@@ -165,7 +165,7 @@ Most IDEs support searching for *TODO* comments and will notify other developers
 6. If you want to store binary numbers, you can use the `0b` prefix before  
 an integral type (`int`, `uint`, etc.). However, when using `std::cout` to print them, you  
 won't see the numbers binary format. Also see next tip for `std::bitset` which can be used to print
-binary numbers.
+binary numbers. **Requires C++14**
     ```c++
     int main() {
         int registerAddr {0b1001};
@@ -173,7 +173,8 @@ binary numbers.
         return EXIT_SUCCESS;
     }
     ```
-7. To print binary numbers, you can use the `std::bitset<size>` type. See the example file below:
+7. To print binary numbers, you can use the `std::bitset<size>` type. See the example file below:  
+**Requires C++ 14.** 
    ```c++ file=bits-print.cpp
    #include<iostream>
    #include<bitset>
