@@ -161,3 +161,26 @@ Most IDEs support searching for *TODO* comments and will notify other developers
 4. Focus on writing maintainable code, and optimize only when and where the benefit will be substantive.
 
 5. If space is not an issue, use `double` instead of `float` for floating point numbers.
+
+6. If you want to store binary numbers, you can use the `0b` prefix before  
+an integral type (`int`, `uint`, etc.). However, when using `std::cout` to print them, you  
+won't see the numbers binary format. Also see next tip for `std::bitset` which can be used to print
+binary numbers.
+    ```c++
+    int main() {
+        int registerAddr {0b1001};
+        std::cout << registerAddr << '\n'; // Will print 9, NOT 1001
+        return EXIT_SUCCESS;
+    }
+    ```
+7. To print binary numbers, you can use the `std::bitset<size>` type. See the example file below:
+   ```c++ file=bits-print.cpp
+   #include<iostream>
+   #include<bitset>
+
+   int main() {
+       std::bitset<4> registerAddr {0b1001};
+       std::cout << registerAddr << '\n'; // Will print 1001, NOT 9
+       return EXIT_SUCCESS;
+   }
+   ```
