@@ -19,7 +19,8 @@ It also allows opening files and folders on the Raspberry Pi using. See [remote 
 
 ##### On remote machine (Raspberry Pi)
 
-1. Code editor of your choice, but if you want to use remote SSH, please install VSCode using the command `sudo apt install code`.
+1. Code editor of your choice, but if you want to use remote SSH, please install VSCode using the command  
+`sudo apt install code`.
 2. Packages [listed here](https://gist.github.com/Rapteon/6d22f7112425aa4930a4756ba1a9d511)
 
 #### Cloning the repository
