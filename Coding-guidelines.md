@@ -141,6 +141,23 @@ types get copied when passed around or used for assignment to newly created vari
         return EXIT_SUCCESS;
     }
     ```
+12. Variables which are used only within a loop (`for`, `while` or `do-while` loop) must be defined within the loop body.
+    ```c++ file=loops-to-avoid.cpp
+    #include<iostream>
+
+    int main() {
+        int i;  // Do not do this:
+        for (int i = 0; i < 10; ++i) {
+            std::cout << i << '\n';
+        }
+        /* The problem with initialising `i` outside the loop
+           is that it remains accessible even after the loop
+           has terminated, thus wasting memory, and introducing
+           a possibility of some kind of accidental bug if `i`
+           is used for something.
+        */
+    }
+    ```
 ## Tips
 
 1. You can either comment a piece of code if you are unsure of it and don't want to remove it, or if that piece of code is required, but not right now, then you can use the `#if 0` and `#endif` to enclose the statements causing the issue:
