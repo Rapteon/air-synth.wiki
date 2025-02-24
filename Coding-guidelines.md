@@ -129,6 +129,18 @@ using compile-time constants. See [this](https://www.learncpp.com/cpp-tutorial/s
         } 
     }
     ```
+11. Use `std::string_view` instead of `std::string` type when you need a read-only string. This is because `std::string`  
+types get copied when passed around or used for assignment to newly created variables. **Requires C++17**
+    ```c++ file=string-view-test.cpp
+    #include<iostream>
+    #include<string_view> // Required to use std::string_view
+
+    int main() {
+        std::string_view someObject {"Car"};
+        std::cout << "A  " << someObject << " is something.\n";
+        return EXIT_SUCCESS;
+    }
+    ```
 ## Tips
 
 1. You can either comment a piece of code if you are unsure of it and don't want to remove it, or if that piece of code is required, but not right now, then you can use the `#if 0` and `#endif` to enclose the statements causing the issue:
