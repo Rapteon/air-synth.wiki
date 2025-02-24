@@ -4,15 +4,15 @@
 
 ### MPU6050
 [Datasheet](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)    
-Suggested reading from the datasheet:
+Suggested reading from the datasheet:  
 § = Section
 
 1. Overview (§ 3.1)
 2. FIFO buffer (§ 7.17)
 3. Interrupts (§ 7.18, 8.0)
 
-[Register map](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf)
-Suggested reading from the register map:
+[Register map](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf)  
+Suggested reading from the register map:  
 § = Section
 
 1. FIFO register and related (§ 4.6, 4.27, 4.31)
