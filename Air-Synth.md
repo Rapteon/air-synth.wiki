@@ -25,6 +25,23 @@ It also allows opening files and folders on the Raspberry Pi using. See [remote 
 
 #### Cloning the repository
 
+Please ensure software prerequisites are satisfied and that these steps are followed on the Raspberry Pi.
+
+1. Open a terminal. You can do this by SSH-ing into the Raspberry Pi.
+2. Run `git clone https://github.com/Rapteon/air-synth.git`
+3. Navigate to the checked-out directory. For example:    
+`cd ~/Documents/air-synth`
+
+#### Building the project
+
+Follow steps 1 to 3 specified for [cloning the repository](#Cloning-the-repository) if you haven't  
+done so yet. Then continue with the following.  
+
+1. Create the `build` directory using: `mkdir build`.
+2. Navigate to the `build` directory: `cd build`
+3. Run CMake: `cmake ..`
+
+**TODO More instructions necessary**
 #### Hardware
 
 TODO: Add circuit layout.
