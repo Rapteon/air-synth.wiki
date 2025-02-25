@@ -18,6 +18,8 @@ Suggested reading from the register map:
 1. FIFO register and related (§ 4.6, 4.27, 4.31)
 2. Interrupt pin configuration (§ 4.14–4.16)
 3. Power management (§ 4.28–4.29)
+4. Acceleration register (§ 4.17)
+5. Gyroscope register (§ 4.19)
 
 ## Raspberry Pi
 
