@@ -45,3 +45,16 @@ done so yet. Then continue with the following.
 #### Hardware
 
 TODO: Add circuit layout.
+
+
+#### Connecting the Raspberry Pi in our lab
+
+1. Connect the Raspberry Pi to a display and connect a keyboard and a mouse to it.
+2. After the RPi boots up and the screen is visible, choose the  
+`Advanced Options -> Connect to Hidden Wireless Network` option.
+3. Ask the other contributors for the SSID and password for this network.
+4. After connecting, you will be able to see the RPi's IP address on the common  
+monitor in the lab. Search for the `hostname` of your device on the common monitor  
+to find your IP.
+5. You can then connect your development laptop to the same hidden network and use  
+it to SSH into the Pi.
