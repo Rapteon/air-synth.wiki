@@ -1,5 +1,7 @@
 # C++ Coding Guidelines
 
+All of these tips are aggregated from [learncpp.com](https://www.learncpp.com).
+
 1. Do not use *using directives* such as `using namespace std` at the beginning
 of each C++ file. This is considered bad practice.
 
@@ -91,7 +93,11 @@ using compile-time constants. See [this](https://www.learncpp.com/cpp-tutorial/s
 
 7. Use the same name for the source file and its associated header file, for example, if the source file is `add.cpp`, then the header file should be `add.h`.
 
-8. Do not use relative paths for including header files in your code, for example, don't do something like `#include "../headers/calc.h"`. Instead of doing this, configure your compiler to look for header files in a specific directory. This can be done by specifying an *include* path. Like this: `g++ -o main -I./source/includes main.cpp`. Note: there's no space after the `-I`.
+8. Do not use relative paths for including header files in your code, for example, don't do something like  
+`#include "../headers/calc.h"`  
+Instead of doing this, configure your compiler to look for header files in a specific directory.  
+This can be done by specifying an *include* path.  
+Like this: `g++ -o main -I./source/includes main.cpp`. Note: there's no space after the `-I`.
 
 9. Please use header guards (enclosing header file contents between #ifndef+#define and #endif directives) to ensure the definitions from the header file are not duplicated. For example:
 
@@ -158,6 +164,29 @@ types get copied when passed around or used for assignment to newly created vari
         */
     }
     ```
+13. Define global variables in a namespace or prefix them with `g_` to clearly separate global variables from local variables.  
+*Do not* define *non-const* global variables. Non-const global variables (those without the `const` or `constexpr` keywords  
+can be manipulated by other any code within the file and this can make *debugging very, very hard*.  
+An example showing good use of globals is shown below.
+    ```c++ file=global-variables-example.cpp
+       #include <cstdlib>
+       #include <iostream>
+       #include <string_view>
+
+       namespace Test {
+           constexpr std::string_view some_random_string{"Some random string."};
+           constexpr int some_random_number{42};
+       } // namespace Test
+
+       const int g_another_number = 56;
+
+       int main() {
+           std::cout << Test::some_random_string << '\n';
+           std::cout << Test::some_random_number << '\n';
+           std::cout << g_another_number << '\n';
+           return EXIT_SUCCESS;
+       }
+     ```
 ## Tips
 
 1. You can either comment a piece of code if you are unsure of it and don't want to remove it, or if that piece of code is required, but not right now, then you can use the `#if 0` and `#endif` to enclose the statements causing the issue:
