@@ -264,3 +264,19 @@ is commonly passed by callers for one of the parameters.
         return EXIT_FAILURE;
     }
     ```
+9. If you notice that you are writing the same logic within multiple overloaded functions, but which only differ in their  
+parameter types, you can consider using template functions. See the example given below.
+    ```c++ file=template-funcs.cpp
+    #include <cstdlib>
+    #include <iostream>
+
+    template <typename T> // This declares the "T" is a template type.
+    T sum(T x, T y) { return x + y; }
+
+    int main() {
+        // Calling sum<int> causes the compiler to create a version of sum() which takes in `int` arguments.
+        std::cout << sum<int>(2, 3) << '\n';
+        std::cout << sum<double>(2.1, 3.5) << '\n';
+        return EXIT_FAILURE;
+    }
+    ```
