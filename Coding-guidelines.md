@@ -243,3 +243,24 @@ binary numbers. **Requires C++14**
        return EXIT_SUCCESS;
    }
    ```
+8. C++ includes support for default function parameters. This means it is possible to define the default value of a parameter  
+in a function, and this makes it possible for the function to be called without passing the value for the default parameter.
+Default parameters can be used when the function is usually called with the same arguments most of the time, or when a value
+is commonly passed by callers for one of the parameters.
+    ```c++ file=default-params.cpp
+    #include <cstdlib>
+    #include <iostream>
+
+    using namespace std::literals;
+
+    constexpr std::string_view default_output{"Something"};
+
+    void printSomething(std::string_view s_view = default_output) {
+        std::cout << s_view << '\n';
+    }
+    int main() {
+        printSomething();
+        printSomething("National Vote"sv);
+        return EXIT_FAILURE;
+    }
+    ```
