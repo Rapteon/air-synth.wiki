@@ -43,6 +43,8 @@ done so yet. Then continue with the following.
 
 **TODO More instructions necessary**
 #### Hardware
+![8A1B82CF-185E-4457-91B8-005D3BF72C33](https://github.com/user-attachments/assets/e2d36a07-8e32-4a1c-b978-3e68a8f2b616)
+![B4062232-B280-4E57-ABB2-BCAF328B33E7](https://github.com/user-attachments/assets/96b2c959-0791-4b2c-aa03-d140d2aa5c63)
 
 
 
@@ -50,9 +52,7 @@ done so yet. Then continue with the following.
 #### Connecting the Raspberry Pi in our lab
 
 1. Connect the Raspberry Pi to a display and connect a keyboard and a mouse to it.
-2. After the RPi boots up and
-![8A1B82CF-185E-4457-91B8-005D3BF72C33](https://github.com/user-attachments/assets/e2d36a07-8e32-4a1c-b978-3e68a8f2b616)
- the screen is visible, choose the  
+2. After the RPi boots up and the screen is visible, choose the  
 `Advanced Options -> Connect to Hidden Wireless Network` option.
 3. Ask the other contributors for the SSID and password for this network.
 4. After connecting, you will be able to see the RPi's IP address on the common  
