@@ -16,6 +16,7 @@ Install the following:
 through extensions.  
 It also allows opening files and folders on the Raspberry Pi using. See [remote SSH](https://code.visualstudio.com/docs/remote/ssh).
 2. SSH
+3. If you plan to build the project locally, also install the [packages listed here](https://gist.github.com/Rapteon/6d22f7112425aa4930a4756ba1a9d511).
 
 ##### On remote machine (Raspberry Pi)
 
@@ -37,17 +38,16 @@ Please ensure software prerequisites are satisfied and that these steps are foll
 Follow steps 1 to 3 specified for [cloning the repository](#Cloning-the-repository) if you haven't  
 done so yet. Then continue with the following.  
 
-1. Create the `build` directory using: `mkdir build`.
-2. Navigate to the `build` directory: `cd build`
-3. Run CMake: `cmake ..`
+1. Run the command `cmake -B build`. This will create the `build` directory for compilation.
+2. Then run the command `cmake --build build` to build all targets.
 
-**TODO More instructions necessary**
+#### Running the program
+Follow all steps from [Building the project](#Building-the-project).  
+Then run the program using `./build/AirSynth`
+
 #### Hardware
 ![8A1B82CF-185E-4457-91B8-005D3BF72C33](https://github.com/user-attachments/assets/e2d36a07-8e32-4a1c-b978-3e68a8f2b616)
 ![B4062232-B280-4E57-ABB2-BCAF328B33E7](https://github.com/user-attachments/assets/96b2c959-0791-4b2c-aa03-d140d2aa5c63)
-
-
-
 
 #### Connecting the Raspberry Pi in our lab
 
