@@ -4,7 +4,10 @@
 1. Instructions to setup the development environment can be found [here](#Setup-for-development).
 2. Please read the [coding guidelines](https://github.com/Rapteon/air-synth/wiki/Coding-guidelines) in the Wiki before writing any code.
 
+
 ### Setup for development
+
+#### Website [Link](https://rapteon.github.io/air-synth/)
 
 #### Software prerequisites
 
