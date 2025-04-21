@@ -45,6 +45,10 @@ done so yet. Then continue with the following.
 Follow all steps from [Building the project](#Building-the-project).  
 Then run the program using `./build/AirSynth`
 
+The repo also has an example program to show usage. This can be executed using  
+`./build/Printer`. This will print the printer name and acceleration value obtained  
+from the IMU sensor.
+ 
 #### Hardware
 ![8A1B82CF-185E-4457-91B8-005D3BF72C33](https://github.com/user-attachments/assets/e2d36a07-8e32-4a1c-b978-3e68a8f2b616)
 ![B4062232-B280-4E57-ABB2-BCAF328B33E7](https://github.com/user-attachments/assets/96b2c959-0791-4b2c-aa03-d140d2aa5c63)
@@ -60,3 +64,4 @@ monitor in the lab. Search for the `hostname` of your device on the common monit
 to find your IP.
 5. You can then connect your development laptop to the same hidden network and use  
 it to SSH into the Pi.
+
